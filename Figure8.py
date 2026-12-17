@@ -1,9 +1,3 @@
-# Figure 8. CKAP4 in myCAFs after controlling for transcript depth (Xenium fibroblasts only, n = 12,224).
-#   (A) % CKAP4-positive cells and median depth in myCAFs, iCAFs and other fibroblasts
-#   (B) % CKAP4-positive in the lowest and highest myCAF quarter within six depth strata (log x axis)
-# Reads results/15_class_summary.csv and results/15_depth_strata.csv, written by
-# scripts/python/15_capstone_ckap4_mycaf.py (the fibroblasts-only version).
-# Run from anywhere: python scripts/python/fig8_depth_matched.py
 import os
 from pathlib import Path
 
@@ -26,7 +20,7 @@ assert cls.n.sum() == 12224, "expected the fibroblasts-only run of module 15 (12
 
 fig, (axA, axB) = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw=dict(width_ratios=[1, 1.7], wspace=0.28))
 
-# A: % CKAP4-positive per class; n and median depth under each bar
+# A
 x = range(len(cls))
 axA.bar(x, cls.pct_CKAP4_pos, color=[CLASS_COLOURS[c] for c in cls.index], width=0.62)
 for xi, (c, r) in zip(x, cls.iterrows()):
@@ -39,7 +33,7 @@ axA.set_ylim(0, 45); axA.set_ylabel("CKAP4-positive cells (%)")
 axA.set_title("Fibroblast classes", fontsize=11)
 axA.spines[["top", "right"]].set_visible(False)
 
-# B: lowest vs highest myCAF quarter per depth stratum
+# B
 axB.plot(S.median_depth, S.pct_pos_low_myCAF, "o-", color=LOW, lw=1.8, ms=7, label="Lowest myCAF quarter")
 axB.plot(S.median_depth, S.pct_pos_high_myCAF, "o-", color=HIGH, lw=1.8, ms=7, label="Highest myCAF quarter")
 for _, r in S.iterrows():
