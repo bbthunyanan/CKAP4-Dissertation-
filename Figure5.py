@@ -1,7 +1,3 @@
-# Figure 5. Tissue architecture and CKAP4 distribution in the Xenium section.
-#   (A) cells colored by broad cell type  (B) cells colored by region  (C) CKAP4 transcripts per cell, capped at 6
-# Needs results/xenium_crop_normalised.h5ad (module 12). Axes in µm, y pointing down as in the image.
-# Run from anywhere: python scripts/python/fig5_xenium.py
 import os
 from pathlib import Path
 
@@ -12,10 +8,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-os.chdir(Path(__file__).resolve().parents[2])   # workshop folder
+os.chdir(Path(__file__).resolve().parents[2])  
 
 CAP = 6
-PT = 1.3                                        # marker area per cell (pt^2); ~ cell spacing at this size
+PT = 1.3                                       
 OUT = "results/fig5_xenium"
 # Broad types in legend order, grouped by lineage; one distinct color each.
 TYPE_COLOURS = {
