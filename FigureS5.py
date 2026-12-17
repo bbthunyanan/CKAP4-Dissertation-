@@ -1,11 +1,3 @@
-# HCC-only versions of Figure 3C and Figure 4B (subgroup check; the samples are part of the original analysis).
-#   (A) mean CKAP4 per sample, Mu_01_MYH11 vs Fb_01_FAP, HCC tumour samples only, paired Wilcoxon
-#   (B) CKAP4 vs myCAF score across fibroblast sample x cluster pseudobulks, HCC tumour samples only, Spearman
-# The same statistics are also calculated for all samples and for ICC, and saved as a table for comparison.
-# Reads results/09_pseudobulk.csv (module 9) and data/atlas_stroma/cells.csv.gz. Pseudobulks have >= 20 cells.
-# myCAF scores are those of module 8, calculated on the whole stromal atlas; they are not re-scaled within HCC.
-# Only creates new files: stops if an output already exists.
-# Run from anywhere: python scripts/python/figS5_hcc_only.py
 import os
 from pathlib import Path
 
