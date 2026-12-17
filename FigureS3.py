@@ -1,8 +1,3 @@
-# Supplementary Figure S3. Transcripts per cell, genes per cell and cell area in the Xenium section compared with the
-# scRNA-seq atlas.
-#   (A) transcripts (Xenium) / UMIs (atlas) per cell  (B) genes detected per cell  (C) Xenium cell area
-# Needs results/xenium_crop_normalised.h5ad (module 12) and results/atlas_mini_clustered.h5ad (module 4).
-# Run from anywhere: python scripts/python/figS3_xenium_vs_atlas.py
 import os
 from pathlib import Path
 
