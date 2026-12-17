@@ -17,19 +17,6 @@ CKAP4 has been proposed as a therapeutic target in liver cancer, but it is not c
 
 All scripts are in `scripts/python/`.
 
-| Scripts | Analysis | Figures and tables |
-|---|---|---|
-| `01`–`06` | Atlas: quality control, normalisation, clustering, Harmony integration, annotation | Fig. 3A–B, Tables 3–4, Supp. Fig. S1, Supp. Table S1 |
-| `07` | Automated annotation benchmark | Supp. Methods S1, Supp. Table S6 |
-| `08`–`10` | Stromal cells: myCAF scores, pseudobulk tests, metacell co-expression | Fig. 3C, Fig. 4, Table 5 |
-| `11` | Xenium: segmentation benchmark | Supp. Fig. S2, Supp. Table S2 |
-| `12`–`13` | Xenium: quality control, tissue maps, CKAP4 by cell type | Fig. 5, Table 6, Supp. Fig. S3, Supp. Table S3 |
-| `14` | Zone-level co-localisation and spatial autocorrelation correction | Fig. 6 |
-| `15` | Neighbourhoods, niches and depth-matched CAF comparison | Figs. 7–8, Tables 7–8, Supp. Fig. S4, Supp. Tables S4–S5 |
-| `fig*.py`, `supp_tables.py` | Final figure panels and supplementary tables | Figs. 3–8, Supp. Tables S1–S6 |
-
-Figure 9 is a schematic drawn in BioRender and has no associated code.
-
 Random seeds are set at the top of each script, so clustering, UMAP coordinates and metacell assignment are reproducible. Figure panels are saved as vector PDFs and assembled manually.
 
 ## Data
