@@ -1,13 +1,3 @@
-# Supplementary Figure S1. Quality control and integration of the scRNA-seq atlas.
-#   (A) UMIs vs detected genes per cell, colored by % mitochondrial UMIs           (module 2, section B)
-#   (B) % of cells flagged by the fixed and the per-sample MAD rules, by cell type  (module 2, section C)
-#   (C) variance explained by the first 50 PCs                                     (module 4, section B)
-#   (D) PC1 loadings: the 10 most negative and 10 most positive genes               (module 4, section B)
-#   (E) UMAP before and after Harmony, colored by patient                           (module 6)
-# Needs results/atlas_mini_clustered.h5ad (module 4; holds raw counts, HVGs and PCs) and harmonypy
-# (pip install --target /tmp/my_python_packages harmonypy). The Harmony UMAP is cached in
-# results/fig3_umap_harmony.csv, shared with fig3_ckap4.py; delete it to recompute.
-# Run from anywhere: python scripts/python/figS1_qc_integration.py
 import os
 import sys
 from pathlib import Path
@@ -31,7 +21,7 @@ plt.rcParams.update({"svg.fonttype": "none", "font.size": 11})
 adata = sc.read_h5ad("results/atlas_mini_clustered.h5ad")
 adata.obs["broad_type"] = adata.obs.author_cluster.str.split("_").str[0]
 
-# ---- A, B: QC metrics and flags from raw counts (module 2) ----
+# ---- A, B: QC metrics and flags from raw counts ----
 C = adata.layers["counts"]
 mt = adata.var_names.str.startswith("MT-")
 o = adata.obs
@@ -61,7 +51,7 @@ print(f"flagged: fixed {o.fixed_flag.sum()} ({100 * o.fixed_flag.mean():.1f}%), 
       f"({100 * o.mad_flag.mean():.1f}%), both {(o.fixed_flag & o.mad_flag).sum()}")
 print(flag.round(1).to_string())
 
-# ---- C, D: PCA on the module-4 HVGs ----
+# ---- C, D ----
 hv = adata[:, adata.var.highly_variable].copy()
 sc.pp.scale(hv, max_value=10)
 sc.tl.pca(hv, n_comps=50)
@@ -71,7 +61,7 @@ loadD = pd.concat([load.head(N_LOAD), load.tail(N_LOAD)])
 print(f"{adata.var.highly_variable.sum()} HVGs; PC1 {vr[0]:.1f}%, PC2 {vr[1]:.1f}%, PCs 1-30 {vr[:30].sum():.1f}%")
 print("PC1 negative:", load.head(N_LOAD).index.tolist()); print("PC1 positive:", load.tail(N_LOAD).index.tolist())
 
-# ---- E: UMAP before and after Harmony (module 6, same steps and seeds) ----
+# ---- E ----
 before = sc.AnnData(obs=o[["patient"]].copy(), obsm={"X_pca": adata.obsm["X_pca"][:, :30]})
 sc.pp.neighbors(before, n_neighbors=15, use_rep="X_pca", random_state=0)
 sc.tl.umap(before, random_state=0)
