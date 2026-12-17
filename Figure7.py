@@ -1,9 +1,3 @@
-# Figure 7. Cellular neighborhoods and niches.
-#   (A) neighborhood enrichment z-scores between eight cell classes (module 14, 10-NN graph, 100 permutations)
-#   (B) tissue map colored by niche (k-means, k = 6, on 20-NN composition; same seed as module 14)
-#   (C) % CKAP4-positive fibroblasts per niche, with fibroblast number and median depth
-# Needs results/xenium_crop_normalised.h5ad (module 12) and results/14_enrichment.csv (module 14).
-# Run from anywhere: python scripts/python/fig7_niches.py
 import os
 from pathlib import Path
 
@@ -22,18 +16,17 @@ os.chdir(Path(__file__).resolve().parents[2])   # workshop folder
 CLIP = 50
 PT = 1.3
 OUT = "results/fig7_niches"
-# heatmap order and display names (module 14 uses British "tumour" in its labels)
 CLASSES = [("hepatocyte/tumour", "Hepatocyte/tumor"), ("cholangiocyte", "Cholangiocyte"),
            ("fibroblast", "Fibroblast"), ("pericyte", "Pericyte"), ("endothelial", "Endothelial"),
            ("myeloid", "Myeloid"), ("T/NK", "T/NK"), ("B/plasma", "B/plasma")]
-# k-means label -> (name, color), identified from the niche make-up; the cell counts are checked below
+
 NICHES = {4: ("Tumor core", "#b2182b", 33264), 0: ("Tumor with stroma", "#f4a582", 28562),
           5: ("Tumor border", "#b07aa1", 12951), 3: ("Capsule stroma", "#59a14f", 11637),
           1: ("Vascular", "#edc948", 8565), 2: ("Immune aggregate", "#4e79a7", 12752)}
 
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 11})
 
-# ---- niches (module 14, section C) ----
+# ---- niches ----
 o = ad.read_h5ad("results/xenium_crop_normalised.h5ad", backed="r").obs.copy()
 o = o[o.cell_type_broad != "Noise"]
 BROAD = {"Fibroblasts": "fibroblast", "Pericytes": "pericyte", "Endothelial": "endothelial", "Lymphoid": "T/NK",
@@ -94,7 +87,7 @@ axB.legend(handles=[Line2D([], [], ls="", marker="o", ms=7, color=c, label=f"{n}
            loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, fontsize=9.5, frameon=False,
            columnspacing=1.0, handletextpad=0.1)
 
-# C: horizontal bars, highest first; fibroblast n and median depth written next to each bar
+# C
 yy = np.arange(len(tab))
 axC.barh(yy, tab.pct, color=[NICHES[k][1] for k in tab.index], height=0.65, edgecolor="0.3", linewidth=0.5)
 for yi, (k, r) in zip(yy, tab.iterrows()):
