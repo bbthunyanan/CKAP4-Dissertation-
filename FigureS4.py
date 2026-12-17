@@ -1,7 +1,3 @@
-# Supplementary Figure S4. Full neighborhood enrichment matrix (unclipped z-scores).
-# Same data and order as Figure 7A (results/14_enrichment.csv from module 14), without clipping. The color scale is
-# symmetric-log (linear within ±10) so that both small and very large z-scores stay readable; every cell is labeled.
-# Run from anywhere: python scripts/python/figS4_enrichment_full.py
 import os
 from pathlib import Path
 
