@@ -1,12 +1,3 @@
-# Figure 4. Association of CKAP4 with the myCAF program.
-#   (A) CKAP4 vs myCAF score across single fibroblasts (Spearman)
-#   (B) the same across sample x cluster pseudobulks (module 9), colored by fibroblast cluster
-#   (C) top 25 genes correlated with CKAP4 across metacells (module 10)
-#   (D) correlations of selected genes with CKAP4: all metacells, after cluster-mean subtraction, CAF-seeded only
-# Needs results/atlas_stroma_scored.h5ad (module 8) and results/09_pseudobulk.csv (module 9).
-# Metacells repeat module 10 with the same seeds; the correlations are cached in results/fig4_metacell_rho.csv
-# (delete it to recompute).
-# Run from anywhere: python scripts/python/fig4_ckap4_mycaf.py
 import os
 from pathlib import Path
 
@@ -56,7 +47,7 @@ print(f"A: n = {len(fb)} cells, rho = {rho_cell:.2f}")
 print(f"B: n = {len(pf)} pseudobulks, rho = {rho_pb:.2f}; within Fb_01_FAP n = {len(q)} samples "
       f"({q.patient.nunique()} patients), rho = {r_fap:.2f}, p = {p_fap:.2g}")
 
-# ---- C, D: metacells (module 10, same seeds) ----
+# ---- C, D: metacells ----
 if RHO_CACHE.exists():
     cmp = pd.read_csv(RHO_CACHE, index_col=0)
 else:
