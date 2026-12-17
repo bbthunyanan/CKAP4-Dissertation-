@@ -1,11 +1,3 @@
-# Figure 3. CKAP4 expression across cell types in HCC.
-#   (A) UMAP of the integrated (Harmony) atlas coloured by cell type, labels on the clusters
-#   (B) dot plot of CKAP4 by author cluster: clusters with >= MIN_CELLS cells, grouped stromal / tumor / immune
-#   (C) mean CKAP4 per sample, Mu_01_MYH11 vs Fb_01_FAP (stromal-atlas pseudobulks), paired Wilcoxon
-# Needs results/atlas_mini_clustered.h5ad (module 4) and results/09_pseudobulk.csv (module 9), and harmonypy
-# (pip install --target /tmp/my_python_packages harmonypy). The Harmony UMAP repeats module 6 with the same seeds
-# and is cached in results/fig3_umap_harmony.csv; delete that file to recompute it.
-# Run from anywhere: python scripts/python/fig3_ckap4.py
 import os
 import sys
 from pathlib import Path
@@ -35,7 +27,7 @@ plt.rcParams.update({"svg.fonttype": "none", "font.size": 11})
 adata = sc.read_h5ad("results/atlas_mini_clustered.h5ad")
 adata.obs["broad_type"] = adata.obs.author_cluster.str.split("_").str[0]
 
-# ---- Harmony UMAP (same steps and seeds as module 6) ----
+# ---- Harmony UMAP ----
 if UMAP_CACHE.exists():
     xy = pd.read_csv(UMAP_CACHE, index_col=0).loc[adata.obs_names].values
 else:
@@ -136,7 +128,7 @@ axC.text(0.5, top * 1.085, f"n = {n_pairs}, p = {mant} × 10$^{{{int(exp)}}}$", 
 axC.text(0.98, 0.02, "paired Wilcoxon signed-rank", transform=axC.transAxes, ha="right", va="bottom",
          fontsize=8.5, style="italic", color="0.4")
 
-# ---- Lineage side bar for B, and panel letters (placed after drawing, in figure coordinates) ----
+# ---- Lineage side bar for B, and panel letters ----
 fig.canvas.draw()
 r = fig.canvas.get_renderer()
 inv = fig.transFigure.inverted()
