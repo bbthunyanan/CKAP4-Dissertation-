@@ -1,10 +1,3 @@
-# Supplementary Figure S2. Cell segmentation and transcript assignment in a Xenium tile (160 x 160 µm).
-#   (A) DAPI; composite of αSMA/vimentin (red), ATP1A1/CD45/E-cadherin (green), DAPI (blue)
-#   (B) nuclei expanded by 0, 5 and 10 µm, boundaries on DAPI
-#   (C) % transcripts assigned and median transcripts per cell vs expansion, Xenium software for comparison
-#   (D) our 5 µm boundaries (pink), Xenium software boundaries (cyan), Cellpose centroids (yellow)
-# Repeats module 11 (Otsu threshold + distance watershed on DAPI, then expand_labels). Needs data/segmentation_tile.
-# Run from anywhere: python scripts/python/figS2_segmentation.py
 import os
 from pathlib import Path
 
@@ -32,7 +25,7 @@ tx = pd.read_csv(f"{D}/transcripts.csv.gz")
 H, W = img["dapi"].shape
 ext = [0, W * PX, H * PX, 0]
 
-# ---- nuclei (module 11, section B) ----
+# ---- nuclei ----
 dapi = filters.gaussian(img["dapi"], sigma=1)
 fg = morphology.remove_small_objects(dapi > filters.threshold_otsu(dapi), min_size=int(8 / PX ** 2))
 fg = ndi.binary_fill_holes(fg)
@@ -43,7 +36,7 @@ markers = np.zeros_like(blobs); markers[tuple(peaks.T)] = np.arange(1, len(peaks
 nuclei = segmentation.watershed(-dist, markers, mask=fg)
 cells = {d: segmentation.expand_labels(nuclei, distance=int(round(d / PX))) for d in EXPANSIONS}
 
-# ---- transcript assignment (module 11, section D) ----
+# ---- transcript assignment ----
 r = np.clip((tx.y_um / PX).astype(int), 0, H - 1); c = np.clip((tx.x_um / PX).astype(int), 0, W - 1)
 rows = []
 for d, lab in cells.items():
