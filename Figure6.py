@@ -1,11 +1,3 @@
-# Figure 6. Spatial co-localization of CKAP4 and the myCAF program.
-#   (A) zone maps (217.6 µm) of CKAP4, myCAF score, fibroblast fraction
-#   (B) Moran's I per map, with shuffled CKAP4 as negative control
-#   (C) false-positive rate of the standard vs effective-sample-size-corrected Spearman test on independent smooth maps
-#   (D) CKAP4 vs myCAF score across zones with the corrected test
-# Repeats module 13 step by step with the same random seed and order, so the numbers match it.
-# Needs results/xenium_crop_normalised.h5ad (module 12). Takes a few minutes (200 corrected simulations).
-# Run from anywhere: python scripts/python/fig6_spatial.py
 import os
 from pathlib import Path
 
@@ -26,7 +18,7 @@ N_SIM, N_SIM_CORR = 500, 200
 OUT = "results/fig6_spatial"
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 11})
 
-# ---- zones (module 13, section A) ----
+# ---- zones ----
 xe = sc.read_h5ad("results/xenium_crop_normalised.h5ad")
 o = xe.obs.copy()
 o["gx"] = (o.x_um // Z).astype(int); o["gy"] = (o.y_um // Z).astype(int)
@@ -46,7 +38,7 @@ zones["myCAF"] = np.mean([zsc(zones[g]) for g in MYCAF], axis=0)
 print(f"{n_all} zones with cells; {n_all - len(zones)} with < {MIN_CELLS} cells excluded; {len(zones)} kept")
 
 
-# ---- statistics (module 13, sections B-E) ----
+# ---- statistics ----
 def morans_i(df, col):
     v = df[col].values - df[col].mean()
     pos = {(x, y): i for i, (x, y) in enumerate(zip(df.gx, df.gy))}
@@ -113,7 +105,7 @@ fig = plt.figure(figsize=(16, 10.5))
 gs = fig.add_gridspec(2, 3, height_ratios=[1.1, 1], hspace=0.38, wspace=0.42,
                       left=0.06, right=0.97, top=0.95, bottom=0.07)
 
-# A: three zone maps on the tissue's µm grid (y down, as in Figure 5)
+# A: three zone maps on the tissue's µm grid
 extent = [0, W * Z, H * Z, 0]
 mapsA = [("CKAP4", "CKAP4 (log CP10K)"), ("myCAF", "myCAF score"), ("fib", "Fibroblast fraction")]
 axA = []
@@ -160,7 +152,7 @@ axD.set_title(f"Zones (n = {len(zones)})", fontsize=11)
 axD.text(0.97, 0.04, f"ρ = {r:.2f}\nn$_{{eff}}$ = {ne:.0f}\ncorrected p = {sci(ps)}\n(naive p = {sci(p_naive)})",
          transform=axD.transAxes, ha="right", va="bottom", fontsize=9.5)
 
-# panel letters: A above the first map; B, C, D above their axes, all at the same offset
+# panel letters
 fig.canvas.draw()
 rr = fig.canvas.get_renderer(); inv = fig.transFigure.inverted()
 for s, ax in [("A", axA[0]), ("B", axB), ("C", axC), ("D", axD)]:
